@@ -2,14 +2,14 @@ import { DUMMY_NEWS } from "@/dummy-news"
 import Image from "next/image"
 import { notFound } from "next/navigation"
 
-const NewsItem = async ({ params }: { params: Promise<{ slug: string }> }) => {
+const NewsDetailPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
     const { slug } = await params
 
     const newsSlug = slug
     const newsItem = DUMMY_NEWS.find(newsItem => newsItem.slug === newsSlug)
 
     if (!newsItem) {
-        notFound()
+        notFound() 
     }
 
     return (
@@ -31,4 +31,4 @@ const NewsItem = async ({ params }: { params: Promise<{ slug: string }> }) => {
     )
 }
 
-export default NewsItem
+export default NewsDetailPage
